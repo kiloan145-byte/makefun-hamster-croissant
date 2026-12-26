@@ -17,4 +17,5 @@ python3 main.py
 ```
 
 Writes `entry.png` (1024x1024) to `$MAKEFUN_OUTPUT_DIR` (fallback `/output`).
-The artwork was generated with Muse Image 2 and is embedded in `main.py`.
+The artwork was generated with Muse Image 2, ships as `entry.png`, and
+`main.py` copies it to the output directory.
