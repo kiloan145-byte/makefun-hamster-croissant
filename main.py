@@ -1,12 +1,13 @@
-"""Almost Home -- Hamster vs. Croissant: The Wordless Rescue.
+"""Rescue, Minus One Bite -- Hamster vs. Croissant: The Wordless Rescue.
 
 make.fun entry. The artwork (generated with Muse Image 2) ships beside
-this file as entry.png: a soft storybook scene in which a tiny hamster,
-harnessed in rope, drags a croissant many times its size toward a small
-round hole in the wall -- home. Two baby hamsters wait in the doorway,
-watching. The gag is in the last step: the croissant is plainly far too
-big to fit through that little hole, so the rescue is almost home, and
-almost is the whole problem. Fully wordless -- no speech, captions, or
+this file as entry.png: a soft storybook scene in which a tiny hamster
+drags a croissant many times its size by a red ribbon tied around it.
+The rescue is heroic -- minus one bite. The middle of the croissant is
+hollowed into a tunnel where a bite was taken clean through it, and the
+evidence is all over the rescuer: cheeks ballooned absurdly full and
+dusted with crumbs. He is still hauling his prize home; he just could
+not wait until he got there. Fully wordless -- no speech, captions, or
 lettering anywhere in the frame.
 
 Running this file validates entry.png (PNG signature, 1024x1024 IHDR
@@ -14,6 +15,9 @@ dimensions, under 1 MiB) and copies it into $MAKEFUN_OUTPUT_DIR
 (fallback /output) as entry.png.
 """
 
+# Rescue note: the croissant arrives home minus one bite -- the tunnel
+# through its middle and the hamster's crumb-dusted, ballooned cheeks
+# are the whole wordless confession.
 import os
 import shutil
 import struct
