@@ -1,32 +1,60 @@
-"""Hamster vs. Croissant: The Wordless Rescue.
+"""Almost Home -- Hamster vs. Croissant: The Wordless Rescue.
 
 make.fun entry. The artwork (generated with Muse Image 2) ships beside
-this file as entry.png: a tiny hamster in a rope harness dragging a
-croissant ten times its size across a wooden counter, a butter-crumb
-trail behind it, and a large cat shadow looming in from the side.
-Fully wordless -- no speech, captions, or lettering.
+this file as entry.png: a soft storybook scene in which a tiny hamster,
+harnessed in rope, drags a croissant many times its size toward a small
+round hole in the wall -- home. Two baby hamsters wait in the doorway,
+watching. The gag is in the last step: the croissant is plainly far too
+big to fit through that little hole, so the rescue is almost home, and
+almost is the whole problem. Fully wordless -- no speech, captions, or
+lettering anywhere in the frame.
 
-Running this file copies entry.png into $MAKEFUN_OUTPUT_DIR
-(fallback /output) as entry.png, 1024x1024 PNG.
+Running this file validates entry.png (PNG signature, 1024x1024 IHDR
+dimensions, under 1 MiB) and copies it into $MAKEFUN_OUTPUT_DIR
+(fallback /output) as entry.png.
 """
 
 import os
 import shutil
+import struct
 import sys
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+EXPECTED_SIZE = (1024, 1024)
+MAX_BYTES = 1024 * 1024
+
+
+def validate_png(path: str) -> int:
+    """Check that path is a 1024x1024 PNG under 1 MiB; return its size."""
+    size = os.path.getsize(path)
+    if size >= MAX_BYTES:
+        raise ValueError(f"entry.png is {size} bytes, not under 1 MiB")
+    with open(path, "rb") as fh:
+        header = fh.read(24)
+    if len(header) < 24 or header[:8] != PNG_SIGNATURE:
+        raise ValueError("entry.png is not a PNG file")
+    if header[12:16] != b"IHDR":
+        raise ValueError("entry.png has no IHDR chunk")
+    width, height = struct.unpack(">II", header[16:24])
+    if (width, height) != EXPECTED_SIZE:
+        raise ValueError(
+            f"entry.png is {width}x{height}, expected "
+            f"{EXPECTED_SIZE[0]}x{EXPECTED_SIZE[1]}"
+        )
+    return size
 
 
 def main() -> int:
     here = os.path.dirname(os.path.abspath(__file__))
     source = os.path.join(here, "entry.png")
+    validate_png(source)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, "entry.png")
-    with open(source, "rb") as fh:
-        if fh.read(8) != b"\x89PNG\r\n\x1a\n":
-            raise ValueError("entry.png is not a PNG file")
     if os.path.abspath(source) != os.path.abspath(dest):
         shutil.copyfile(source, dest)
-    print(f"wrote {dest} ({os.path.getsize(dest)} bytes)")
+    written = validate_png(dest)
+    print(f"wrote {dest} ({written} bytes)")
     return 0
 
 
